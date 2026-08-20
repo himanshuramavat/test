@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSI (Wireless) / Tech Operator Class-3 — Study Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --panel:#101a2c;
+    --panel2:#0d1626;
+    --line:#233150;
+    --text:#e7ecf5;
+    --muted:#93a2c2;
+    --accent:#3ddc97;
+    --accent2:#ffb347;
+    --code:#7fd1ff;
+    --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",Roboto,-apple-system,sans-serif;
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(135deg,#0d1a2f,#122544);
+    border-bottom:1px solid var(--line);
+    padding:28px 18px 22px;
+    text-align:center;
+  }
+  header .tag{
+    display:inline-block; font-family:"Courier New",monospace;
+    font-size:12px; letter-spacing:2px; color:var(--accent);
+    border:1px solid var(--accent); border-radius:20px;
+    padding:3px 12px; margin-bottom:10px;
+  }
+  header h1{margin:6px 0 4px; font-size:1.5rem;}
+  header p{margin:0; color:var(--muted); font-size:.9rem;}
+
+  nav{
+    max-width:900px; margin:18px auto 0; padding:0 14px;
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  }
+  nav a{
+    font-size:.78rem; text-decoration:none; color:var(--text);
+    background:var(--panel); border:1px solid var(--line);
+    padding:6px 10px; border-radius:8px;
+  }
+  nav a:hover{border-color:var(--accent); color:var(--accent);}
+
+  main{max-width:900px; margin:0 auto; padding:20px 14px 60px;}
+
+  h2.section-title{
+    font-size:1.15rem; margin:38px 0 6px;
+    padding-bottom:8px; border-bottom:2px solid var(--accent);
+    color:var(--accent);
+  }
+  .section-title small{display:block; color:var(--muted); font-weight:normal; font-size:.75rem; margin-top:2px;}
+
+  details{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; margin:10px 0; overflow:hidden;
+  }
+  summary{
+    cursor:pointer; padding:12px 14px; font-weight:600;
+    list-style:none; display:flex; justify-content:space-between; align-items:center;
+    color:var(--text);
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary:after{content:"+"; color:var(--accent); font-size:1.2rem; font-weight:bold;}
+  details[open] summary:after{content:"–";}
+  .body{padding:0 16px 16px; border-top:1px solid var(--line);}
+
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.85rem;}
+  th,td{padding:6px 8px; border:1px solid var(--line); text-align:left; vertical-align:top;}
+  th{background:var(--panel2); color:var(--accent2);}
+  code{background:#0a1120; color:var(--code); padding:1px 5px; border-radius:4px; font-size:.85em;}
+
+  .term{
+    margin:12px 0; padding:10px 12px; background:var(--panel2);
+    border-left:3px solid var(--accent); border-radius:6px;
+  }
+  .term b{color:var(--accent2);}
+  .term .use{color:var(--muted); font-size:.85rem; display:block; margin-top:4px;}
+
+  .formula{
+    font-family:"Courier New",monospace; background:#0a1120;
+    color:var(--code); padding:6px 10px; border-radius:6px;
+    display:inline-block; margin:4px 0;
+  }
+
+  ul{margin:6px 0; padding-left:20px;}
+  li{margin:4px 0;}
+
+  .badge{
+    display:inline-block; font-size:.68rem; padding:1px 7px;
+    border-radius:10px; margin-left:6px; vertical-align:middle;
+  }
+  .must{background:rgba(61,220,151,.15); color:var(--accent); border:1px solid var(--accent);}
+  .good{background:rgba(255,179,71,.15); color:var(--accent2); border:1px solid var(--accent2);}
+
+  .tip{
+    background:rgba(61,220,151,.08); border:1px solid var(--accent);
+    border-radius:8px; padding:10px 12px; margin:10px 0; font-size:.88rem;
+  }
+  .warn{
+    background:rgba(255,107,107,.08); border:1px solid var(--danger);
+    border-radius:8px; padding:10px 12px; margin:10px 0; font-size:.88rem;
+  }
+  footer{text-align:center; color:var(--muted); font-size:.78rem; padding:20px;}
+  .toc-num{color:var(--muted); font-family:"Courier New",monospace; margin-right:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">GSSSB · PSI WIRELESS / TECH OPERATOR CLASS-3</span>
+  <h1>One-Stop Study Guide</h1>
+  <p>Formulas · Full Forms · Definitions · Coding Basics · Quick Review — mapped to your official syllabus (Part A &amp; Part B)</p>
+</header>
+
+<nav>
+  <a href="#formulas">1. Formulas</a>
+  <a href="#fullforms">2. Full Forms</a>
+  <a href="#defs">3. Definitions</a>
+  <a href="#coding">4. Coding Principles</a>
+  <a href="#review">5. Quick Review</a>
+</nav>
+
+<main>
+
+<!-- ============ SECTION 1: FORMULAS ============ -->
+<h2 class="section-title" id="formulas">1. Formulas — Section-wise <small>Only the ones actually worth memorizing for MCQs</small></h2>
+
+<details open>
+<summary>Electronics Components, Devices &amp; Circuits</summary>
+<div class="body">
+<div class="term"><b>Ohm's Law</b><span class="formula">V = I × R</span></div>
+<div class="term"><b>Power</b><span class="formula">P = VI = I²R = V²/R</span></div>
+<div class="term"><b>Diode current (ideal)</b><span class="formula">I = I₀(e^(V/ηVT) − 1)</span><span class="use">VT ≈ 26mV at room temp</span></div>
+<div class="term"><b>Transistor current relation</b><span class="formula">IE = IB + IC, α = IC/IE, β = IC/IB, β = α/(1−α)</span></div>
+<div class="term"><b>Stability factor (bias circuit)</b><span class="formula">S = ΔIC/ΔICO</span></div>
+<div class="term"><b>Voltage gain (CE amplifier)</b><span class="formula">Av = −gm × RC</span></div>
+<div class="term"><b>Ripple factor (rectifier)</b><span class="formula">r = √((Vrms/Vdc)² − 1)</span></div>
+<div class="term"><b>Rectification efficiency (full-wave)</b><span class="formula">η ≈ 81.2%</span> <span class="use">(half-wave ≈ 40.6%)</span></div>
+<div class="term"><b>h-parameters</b><span class="formula">V1 = h11·I1 + h12·V2, I2 = h21·I1 + h22·V2</span></div>
+</div>
+</details>
+
+<details>
+<summary>Digital Electronics &amp; VLSI</summary>
+<div class="body">
+<div class="term"><b>Number of memory locations</b><span class="formula">2ⁿ (n = address lines)</span></div>
+<div class="term"><b>Boolean identities to memorize</b><span class="formula">A+AB = A, A+ĀB = A+B, De Morgan: (A+B)' = Ā·B̄, (AB)' = Ā+B̄</span></div>
+<div class="term"><b>Binary → Decimal</b><span class="formula">Σ(bit × 2^position)</span></div>
+<div class="term"><b>Flip-flop states (JK)</b><span class="formula">J=K=1 → Toggle; J=K=0 → No change</span></div>
+<div class="term"><b>Counter mod value</b><span class="formula">MOD-N counter needs n = ⌈log₂N⌉ flip-flops</span></div>
+</div>
+</details>
+
+<details>
+<summary>Electronics Networks, Instruments &amp; Measurements</summary>
+<div class="body">
+<div class="term"><b>Resonant frequency (series/parallel LC)</b><span class="formula">f = 1 / (2π√(LC))</span></div>
+<div class="term"><b>Quality factor</b><span class="formula">Q = ωL/R = 1/(ωRC) = f₀/Bandwidth</span></div>
+<div class="term"><b>Bandwidth</b><span class="formula">BW = f₀/Q</span></div>
+<div class="term"><b>Attenuator (dB)</b><span class="formula">dB = 20 log₁₀(Vout/Vin) or 10 log₁₀(Pout/Pin)</span></div>
+<div class="term"><b>Thevenin/Norton</b><span class="formula">Vth = Voc, Rth = Voc/Isc</span></div>
+</div>
+</details>
+
+<details>
+<summary>Communication Engineering</summary>
+<div class="body">
+<div class="term"><b>AM modulation index</b><span class="formula">m = Em/Ec (0 ≤ m ≤ 1)</span></div>
+<div class="term"><b>AM bandwidth</b><span class="formula">BW = 2fm</span></div>
+<div class="term"><b>AM total power</b><span class="formula">Pt = Pc(1 + m²/2)</span></div>
+<div class="term"><b>FM bandwidth (Carson's Rule)</b><span class="formula">BW = 2(Δf + fm)</span></div>
+<div class="term"><b>FM modulation index</b><span class="formula">mf = Δf / fm</span></div>
+<div class="term"><b>Sampling theorem</b><span class="formula">fs ≥ 2fm (Nyquist rate)</span></div>
+<div class="term"><b>Signal-to-noise ratio</b><span class="formula">SNR(dB) = 10 log₁₀(Psignal/Pnoise)</span></div>
+<div class="term"><b>Channel capacity (Shannon)</b><span class="formula">C = B log₂(1 + S/N)</span></div>
+</div>
+</details>
+
+<details>
+<summary>Communication Applications (Microwave / Fibre Optics / Mobile)</summary>
+<div class="body">
+<div class="term"><b>Antenna wavelength</b><span class="formula">λ = c/f</span></div>
+<div class="term"><b>RADAR range</b><span class="formula">R = c·t / 2</span> <span class="use">t = round-trip echo time</span></div>
+<div class="term"><b>Numerical aperture (fibre)</b><span class="formula">NA = √(n1² − n2²)</span></div>
+<div class="term"><b>Fibre attenuation</b><span class="formula">α(dB/km) = (10/L) log₁₀(Pin/Pout)</span></div>
+<div class="term"><b>Cellular frequency reuse</b><span class="formula">Number of cells in cluster N = i² + ij + j²</span></div>
+</div>
+</details>
+
+<details>
+<summary>Computer Networks / Network Security</summary>
+<div class="body">
+<div class="term"><b>Subnetting</b><span class="formula">Usable hosts = 2ⁿ − 2 (n = host bits)</span></div>
+<div class="term"><b>Data rate (bits)</b><span class="formula">Throughput = Data size / Time</span></div>
+<div class="term"><b>Nyquist (noiseless channel)</b><span class="formula">C = 2B log₂M</span></div>
+</div>
+</details>
+
+<details>
+<summary>Part A — Quantitative Aptitude (bonus, since it's 25 marks)</summary>
+<div class="body">
+<div class="term"><b>Percentage</b><span class="formula">% change = (New−Old)/Old × 100</span></div>
+<div class="term"><b>Simple Interest</b><span class="formula">SI = PRT/100</span></div>
+<div class="term"><b>Compound Interest</b><span class="formula">A = P(1+R/100)ᵀ</span></div>
+<div class="term"><b>Profit/Loss</b><span class="formula">% Profit = (SP−CP)/CP × 100</span></div>
+<div class="term"><b>Average speed (two speeds, equal distance)</b><span class="formula">2xy/(x+y)</span></div>
+<div class="term"><b>Time &amp; Work</b><span class="formula">Work rate = 1/Days; combined = 1/A + 1/B</span></div>
+</div>
+</details>
+
+<!-- ============ SECTION 2: FULL FORMS ============ -->
+<h2 class="section-title" id="fullforms">2. Full Forms — Section-wise <small>Acronyms examiners love to test directly</small></h2>
+
+<details open>
+<summary>Digital Electronics &amp; VLSI</summary>
+<div class="body">
+<ul>
+<li><code>VLSI</code> – Very Large Scale Integration</li>
+<li><code>MOS</code> – Metal Oxide Semiconductor</li>
+<li><code>CMOS</code> – Complementary MOS</li>
+<li><code>FPGA</code> – Field Programmable Gate Array</li>
+<li><code>PLA</code> – Programmable Logic Array</li>
+<li><code>VHDL</code> – VHSIC Hardware Description Language (VHSIC = Very High Speed Integrated Circuit)</li>
+<li><code>DAC / ADC</code> – Digital-to-Analog / Analog-to-Digital Converter</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Communication Engineering &amp; Applications</summary>
+<div class="body">
+<ul>
+<li><code>AM / FM / PM</code> – Amplitude / Frequency / Phase Modulation</li>
+<li><code>SSB</code> – Single Side Band</li>
+<li><code>RADAR</code> – RAdio Detection And Ranging</li>
+<li><code>GSM</code> – Global System for Mobile Communication</li>
+<li><code>CDMA</code> – Code Division Multiple Access</li>
+<li><code>TDMA / FDMA</code> – Time / Frequency Division Multiple Access</li>
+<li><code>PAL</code> – Phase Alternating Line (TV standard)</li>
+<li><code>NTSC</code> – National Television System Committee</li>
+<li><code>LTE</code> – Long Term Evolution</li>
+<li><code>4G</code> – Fourth Generation (mobile network)</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Computer Networks &amp; Security</summary>
+<div class="body">
+<ul>
+<li><code>TCP/IP</code> – Transmission Control Protocol / Internet Protocol</li>
+<li><code>LAN / WAN / MAN</code> – Local / Wide / Metropolitan Area Network</li>
+<li><code>IP</code> – Internet Protocol (v4/v6)</li>
+<li><code>DNS</code> – Domain Name System</li>
+<li><code>DHCP</code> – Dynamic Host Configuration Protocol</li>
+<li><code>HTTP/HTTPS</code> – HyperText Transfer Protocol (Secure)</li>
+<li><code>FTP</code> – File Transfer Protocol</li>
+<li><code>OSI</code> – Open Systems Interconnection</li>
+<li><code>MAC</code> – Media Access Control</li>
+<li><code>AES / DES</code> – Advanced / Data Encryption Standard</li>
+<li><code>RSA</code> – Rivest–Shamir–Adleman (encryption algorithm)</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Web Technology &amp; Android</summary>
+<div class="body">
+<ul>
+<li><code>ASP.NET</code> – Active Server Pages .NET</li>
+<li><code>IDE</code> – Integrated Development Environment</li>
+<li><code>UI/UX</code> – User Interface / User Experience</li>
+<li><code>APK</code> – Android Package Kit</li>
+<li><code>SDK</code> – Software Development Kit</li>
+<li><code>SQLite</code> – Self-contained SQL database engine</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Current Trends</summary>
+<div class="body">
+<ul>
+<li><code>POLNET</code> – Police Telecommunication Network</li>
+<li><code>LTE</code> – Long Term Evolution</li>
+<li><code>CCTV</code> – Closed Circuit Television</li>
+<li><code>IoT</code> – Internet of Things <span class="badge good">good to know</span></li>
+</ul>
+</div>
+</details>
+
+<!-- ============ SECTION 3: DEFINITIONS ============ -->
+<h2 class="section-title" id="defs">3. Part B — Section-wise Definitions <small>Must-know = high MCQ probability. Good-to-know = supporting context.</small></h2>
+
+<details open>
+<summary>1. Electronics Components, Devices &amp; Circuits</summary>
+<div class="body">
+
+<div class="term"><b>Semiconductor</b> <span class="badge must">must know</span>
+<span class="use">A material (Silicon, Germanium) with conductivity between conductor and insulator. Basis of every diode, transistor, and IC. Doping (adding impurities) creates N-type and P-type semiconductors — the foundation of all modern electronics.</span></div>
+
+<div class="term"><b>Diode</b> <span class="badge must">must know</span>
+<span class="use">A two-terminal device (P-N junction) that allows current in one direction only. Used in rectifiers (AC→DC), signal demodulation, and voltage regulation (Zener diode). You'll find one in literally every power adapter.</span></div>
+
+<div class="term"><b>Transistor (BJT)</b> <span class="badge must">must know</span>
+<span class="use">Three-terminal device (Emitter, Base, Collector) used for amplification and switching. Invented at Bell Labs in 1947 — arguably the most important invention of the 20th century; it's why you carry a phone instead of a room full of vacuum tubes.</span></div>
+
+<div class="term"><b>Field Effect Transistor (FET)</b> <span class="badge good">good to know</span>
+<span class="use">Voltage-controlled (not current-controlled like BJT) transistor. High input impedance. MOSFET is the FET used inside every modern CPU/chip.</span></div>
+
+<div class="term"><b>Feedback (Positive/Negative)</b> <span class="badge must">must know</span>
+<span class="use">Negative feedback improves stability, bandwidth, reduces distortion (used in amplifiers). Positive feedback is used to build oscillators (like the crystal oscillator in your phone's clock).</span></div>
+
+<div class="term"><b>Regulated Power Supply</b> <span class="badge good">good to know</span>
+<span class="use">Converts unregulated DC to a fixed, stable DC output regardless of load/input variation. IC 7805 (5V regulator) is a classic exam example.</span></div>
+</div>
+</details>
+
+<details>
+<summary>2. Digital Electronics &amp; VLSI</summary>
+<div class="body">
+
+<div class="term"><b>Logic Gates</b> <span class="badge must">must know</span>
+<span class="use">AND, OR, NOT, NAND, NOR, XOR, XNOR — building blocks of all digital circuits. NAND and NOR are called "universal gates" because any other gate can be built from them alone. This is a very common MCQ trap.</span></div>
+
+<div class="term"><b>Flip-Flop</b> <span class="badge must">must know</span>
+<span class="use">A 1-bit memory element (SR, JK, D, T types). Used to build registers and counters. It's the basic storage cell inside every RAM.</span></div>
+
+<div class="term"><b>Multiplexer / Demultiplexer</b> <span class="badge must">must know</span>
+<span class="use">MUX selects one of many inputs to a single output (data selector); DEMUX does the reverse. Used heavily in telephone exchanges for channel switching.</span></div>
+
+<div class="term"><b>MOSFET / CMOS</b> <span class="badge must">must know</span>
+<span class="use">CMOS (uses both NMOS+PMOS) is the technology behind virtually all modern chips — low power consumption is why your phone battery lasts a day instead of an hour.</span></div>
+
+<div class="term"><b>FPGA</b> <span class="badge good">good to know</span>
+<span class="use">A reprogrammable chip whose logic can be redefined after manufacturing. Used in prototyping and in systems (radar, defense equipment) where hardware needs to be field-updatable.</span></div>
+</div>
+</details>
+
+<details>
+<summary>3. Networks &amp; Instruments/Measurements</summary>
+<div class="body">
+
+<div class="term"><b>Network Theorems</b> <span class="badge must">must know</span>
+<span class="use">Thevenin's, Norton's, Superposition, Maximum Power Transfer — used to simplify complex circuits into a single equivalent source. Standard MCQ topic — expect direct numerical questions.</span></div>
+
+<div class="term"><b>Resonance</b> <span class="badge must">must know</span>
+<span class="use">Condition where inductive and capacitive reactance cancel out (XL = XC), maximizing/minimizing circuit response at a specific frequency. Basis of tuning circuits — literally how your old radio "tunes" into a station.</span></div>
+
+<div class="term"><b>Oscilloscope</b> <span class="badge must">must know</span>
+<span class="use">An instrument that displays voltage waveforms over time on a screen. THE fundamental tool for any electronics technician to visualize and debug signals.</span></div>
+
+<div class="term"><b>Transducer</b> <span class="badge must">must know</span>
+<span class="use">A device converting one form of energy to another (e.g., microphone: sound→electrical, LDR: light→resistance). Widely used in sensors and instrumentation.</span></div>
+
+<div class="term"><b>Signal Generator</b> <span class="badge good">good to know</span>
+<span class="use">Produces test waveforms (sine, square, pulse) of known frequency/amplitude to test other circuits in a lab.</span></div>
+</div>
+</details>
+
+<details>
+<summary>4 &amp; 5. Communication Engineering + Applications</summary>
+<div class="body">
+
+<div class="term"><b>AM (Amplitude Modulation)</b> <span class="badge must">must know</span>
+<span class="use">Carrier wave's amplitude varies with message signal, frequency stays constant. Used in AM radio broadcast (long/medium wave). Simple but prone to noise — that's why AM radio sounds "crackly" compared to FM.</span></div>
+
+<div class="term"><b>FM (Frequency Modulation)</b> <span class="badge must">must know</span>
+<span class="use">Carrier's frequency varies with the message signal; amplitude stays constant. Used in FM radio (88–108 MHz band in India), far more noise-resistant than AM — this is why music FM stations sound clear.</span></div>
+
+<div class="term"><b>SSB (Single Side Band)</b> <span class="badge good">good to know</span>
+<span class="use">A bandwidth-efficient AM variant that transmits only one sideband. Heavily used in military, amateur (ham) radio, and long-distance point-to-point wireless links — directly relevant to police wireless comms.</span></div>
+
+<div class="term"><b>RADAR</b> <span class="badge must">must know</span>
+<span class="use">Uses reflected radio waves to detect distance/speed/position of objects. Invented for WWII aircraft detection; today used in air traffic control, weather forecasting, and traffic speed guns.</span></div>
+
+<div class="term"><b>Microwave</b> <span class="badge must">must know</span>
+<span class="use">EM waves from 300 MHz–300 GHz. Used for satellite links, terrestrial point-to-point communication towers, and microwave ovens (2.45 GHz). Line-of-sight propagation is key — directly tested concept.</span></div>
+
+<div class="term"><b>Optical Fibre</b> <span class="badge must">must know</span>
+<span class="use">A glass/plastic strand that carries data as light pulses via total internal reflection. Backbone of the entire internet — undersea fibre cables carry 95%+ of global internet traffic.</span></div>
+
+<div class="term"><b>Satellite Communication</b> <span class="badge good">good to know</span>
+<span class="use">Uses geostationary or LEO satellites to relay signals across vast distances (ISRO's INSAT/GSAT series). Used for broadcasting, weather, and remote-area telecom.</span></div>
+
+<div class="term"><b>GSM</b> <span class="badge must">must know</span>
+<span class="use">2G digital cellular standard using TDMA. Once the world's most widely used mobile standard — still relevant for basic voice/SMS infrastructure understanding.</span></div>
+
+<div class="term"><b>CDMA</b> <span class="badge good">good to know</span>
+<span class="use">Multiple users share the same frequency simultaneously using unique codes. Was used by carriers like the old Reliance/Tata Indicom in India before shutting down for LTE.</span></div>
+
+<div class="term"><b>PAL-D Colour TV</b> <span class="badge good">good to know</span>
+<span class="use">Analog colour TV broadcasting standard used in India before digital switchover. Examiners test this because it's explicitly named in your syllabus.</span></div>
+</div>
+</details>
+
+<details>
+<summary>6. Microprocessors &amp; Microcontrollers</summary>
+<div class="body">
+
+<div class="term"><b>Microprocessor (8085)</b> <span class="badge must">must know</span>
+<span class="use">An 8-bit CPU chip (Intel 8085) — fetches, decodes, executes instructions. It's the classic teaching processor for Indian government technical exams; expect direct questions on its registers (A, B, C, D, E, H, L) and instruction set.</span></div>
+
+<div class="term"><b>Microcontroller (8051)</b> <span class="badge must">must know</span>
+<span class="use">A complete computer-on-a-chip (CPU + RAM + I/O + timers) unlike a microprocessor which needs external support chips. The 8051 is embedded in countless industrial and embedded devices — washing machines, remote controls, etc.</span></div>
+
+<div class="term"><b>RISC</b> <span class="badge good">good to know</span>
+<span class="use">Reduced Instruction Set Computer — simpler, faster instructions vs. CISC (Complex). ARM processors (in nearly every smartphone) are RISC-based.</span></div>
+
+<div class="term"><b>Assembly Language</b> <span class="badge good">good to know</span>
+<span class="use">Low-level, human-readable mnemonic code (MOV, ADD, JMP) that maps directly to machine instructions. Directly tested via 8051 programming syntax.</span></div>
+</div>
+</details>
+
+<details>
+<summary>7 &amp; 8. Computer Networks + Network Security</summary>
+<div class="body">
+
+<div class="term"><b>OSI Model</b> <span class="badge must">must know</span>
+<span class="use">7-layer reference model (Physical, Data Link, Network, Transport, Session, Presentation, Application). The single most commonly tested networking concept in any government exam — memorize the layer order (mnemonic: "Please Do Not Throw Sausage Pizza Away").</span></div>
+
+<div class="term"><b>TCP/IP Model</b> <span class="badge must">must know</span>
+<span class="use">4-layer practical model that runs the actual internet (Network Access, Internet, Transport, Application). Compare/contrast with OSI is a classic MCQ.</span></div>
+
+<div class="term"><b>IP Addressing (IPv4)</b> <span class="badge must">must know</span>
+<span class="use">32-bit address (e.g., 192.168.1.1) identifying devices on a network, divided into Class A/B/C/D/E. Subnetting questions are common and formula-based (see Formulas section).</span></div>
+
+<div class="term"><b>Router / Switch / Hub</b> <span class="badge must">must know</span>
+<span class="use">Router connects different networks (Layer 3); Switch connects devices within a LAN intelligently (Layer 2); Hub broadcasts to all ports blindly (Layer 1, outdated). Order of intelligence: Hub < Switch < Router.</span></div>
+
+<div class="term"><b>Symmetric vs Asymmetric Encryption</b> <span class="badge must">must know</span>
+<span class="use">Symmetric = same key for encrypt/decrypt (fast, e.g. AES). Asymmetric = public/private key pair (secure key exchange, e.g. RSA). HTTPS uses both together — asymmetric to exchange a symmetric session key.</span></div>
+
+<div class="term"><b>Firewall</b> <span class="badge good">good to know</span>
+<span class="use">Monitors and filters incoming/outgoing network traffic based on security rules — the first line of defense in any network security setup, including police IT infrastructure.</span></div>
+</div>
+</details>
+
+<details>
+<summary>9 &amp; 10. Web Technology (ASP.NET) + Android</summary>
+<div class="body">
+
+<div class="term"><b>ASP.NET</b> <span class="badge must">must know</span>
+<span class="use">Microsoft's server-side web framework for building dynamic websites using C#/VB.NET, running on IIS server. Note the syllabus explicitly wants ASP.NET vs Classic ASP differences — Classic ASP mixed code+HTML messily; ASP.NET separates logic (code-behind) from design.</span></div>
+
+<div class="term"><b>Client-Server Architecture</b> <span class="badge must">must know</span>
+<span class="use">Client (browser) sends requests, Server processes and returns responses. Foundation of virtually the entire web and app ecosystem.</span></div>
+
+<div class="term"><b>Visual Studio / IDE components</b> <span class="badge good">good to know</span>
+<span class="use">Toolbox, Solution Explorer, Properties window, Design/Code view — syllabus explicitly lists these UI parts, so expect a direct "what does X do" MCQ.</span></div>
+
+<div class="term"><b>Android Activity</b> <span class="badge must">must know</span>
+<span class="use">A single, focused screen a user interacts with — the fundamental building block of any Android app's UI. Every app you've ever opened is built from Activities.</span></div>
+
+<div class="term"><b>Android OS Architecture</b> <span class="badge must">must know</span>
+<span class="use">Linux kernel → Libraries/Android Runtime → Application Framework → Applications. Google's mobile OS running on 70%+ of the world's smartphones — memorize the layer order.</span></div>
+
+<div class="term"><b>Adapter (ListView/Adapter pattern)</b> <span class="badge good">good to know</span>
+<span class="use">Bridges a data source (array, database) to a UI component (ListView) — how Android apps display scrollable lists like your Contacts or WhatsApp chats.</span></div>
+
+<div class="term"><b>SQLite</b> <span class="badge good">good to know</span>
+<span class="use">Lightweight embedded database built into Android for local app data storage — no separate server needed.</span></div>
+</div>
+</details>
+
+<details>
+<summary>11. Current Trends</summary>
+<div class="body">
+
+<div class="term"><b>4G LTE</b> <span class="badge must">must know</span>
+<span class="use">Fourth-generation mobile network standard providing high-speed mobile broadband. Basis of most of India's current mobile data infrastructure.</span></div>
+
+<div class="term"><b>POLNET</b> <span class="badge must">must know</span>
+<span class="use">Police Telecommunication Network — a dedicated satellite-based communication network connecting police stations across India, especially in remote areas. Directly relevant to your job role as a Wireless PSI.</span></div>
+
+<div class="term"><b>Disaster Management Communication</b> <span class="badge good">good to know</span>
+<span class="use">Redundant/resilient communication systems (satellite phones, HAM radio networks) used when regular infrastructure fails during floods, earthquakes, etc.</span></div>
+
+<div class="term"><b>Real-Time Surveillance</b> <span class="badge good">good to know</span>
+<span class="use">Live CCTV/IoT-based monitoring systems feeding data to control rooms — increasingly core to modern policing infrastructure.</span></div>
+</div>
+</details>
+
+<!-- ============ SECTION 4: CODING PRINCIPLES ============ -->
+<h2 class="section-title" id="coding">4. Coding Principles <small>Conceptual, not hands-on — this is what MCQs test</small></h2>
+
+<details open>
+<summary>Web Technology — ASP.NET</summary>
+<div class="body">
+<ul>
+<li><b>Code-behind separation:</b> the <code>.aspx</code> file holds UI (HTML/controls), the <code>.aspx.cs</code> file holds logic — keeps design and code independent.</li>
+<li><b>Server Controls:</b> tags like <code>&lt;asp:Button&gt;</code>, <code>&lt;asp:TextBox&gt;</code> run on the server and generate HTML automatically — unlike plain HTML tags.</li>
+<li><b>Postback:</b> when a page submits and reloads itself to the server to process an event (e.g., a button click) — a core ASP.NET concept.</li>
+<li><b>ViewState:</b> a hidden mechanism ASP.NET uses to preserve control values across postbacks (since HTTP itself is stateless).</li>
+<li><b>Event-driven model:</b> code executes in response to events (Page_Load, Button_Click) rather than running top-to-bottom like a script.</li>
+<li><b>Web Application vs Web Page:</b> a Web Application is a collection of pages + logic + resources working together; a Web Page is a single document within it — syllabus explicitly separates these two terms.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Android Application Development</summary>
+<div class="body">
+<ul>
+<li><b>Activity Lifecycle:</b> onCreate() → onStart() → onResume() → (running) → onPause() → onStop() → onDestroy(). This sequence is one of the most exam-friendly, testable concepts — memorize the order.</li>
+<li><b>Layouts:</b> XML-based UI structure (LinearLayout, RelativeLayout, ConstraintLayout) defines how UI elements are arranged on screen.</li>
+<li><b>Intent:</b> a messaging object used to request an action from another app component (e.g., open a new Activity, send data between screens).</li>
+<li><b>Toast:</b> a small, temporary pop-up message shown to the user without blocking interaction — a syllabus-named term.</li>
+<li><b>Menu:</b> options/context menus giving users additional actions beyond the main screen.</li>
+<li><b>Dialog:</b> a small modal window that interrupts the current screen to prompt a decision (e.g., "Are you sure?").</li>
+<li><b>Working with Database:</b> Android apps typically use SQLite locally, accessed through a Cursor/Adapter pattern to read/write structured data.</li>
+</ul>
+</div>
+</details>
+
+<div class="tip">💡 For this exam, "coding principles" MCQs are almost always <b>conceptual</b> (what does X do, what's the correct lifecycle order, what's the difference between X and Y) — not "write this code." Prioritize understanding the sequence and purpose of each concept over syntax memorization.</div>
+
+<!-- ============ SECTION 5: QUICK REVIEW ============ -->
+<h2 class="section-title" id="review">5. Quick Review &amp; Exam-Day Help</h2>
+
+<details open>
+<summary>Marking scheme — know this cold</summary>
+<div class="body">
+<ul>
+<li>200 questions, 200 marks, 3 hours (~54 sec/question average).</li>
+<li>Correct = +1, Incorrect = −0.25.</li>
+<li>Option "E – Not Attempted" exists → selecting it = 0 (no penalty).</li>
+<li>Leaving a question completely blank (no option selected) also = −0.25. So <b>always mark something</b> — either your best guess or explicitly select "E."</li>
+<li>Must clear <b>both</b> Part A (40%) and Part B (40%) independently — a great Part B score cannot compensate for a weak Part A, and vice versa.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Smart guessing strategy</summary>
+<div class="body">
+<div class="tip">Expected value of a random guess among 4 real options + "E": guessing gives you a 20% chance of +1 and 80% chance of −0.25 → expected value ≈ 0. So <b>wild random guessing across all 4 options is roughly break-even</b> — not worth the risk under time pressure.</div>
+<div class="warn">If you can eliminate even <b>one</b> wrong option, the odds tip in your favor — guess. If you have zero idea, select "E" (Not Attempted) rather than guessing blind.</div>
+</div>
+</details>
+
+<details>
+<summary>Section-wise time &amp; priority suggestion</summary>
+<div class="body">
+<table>
+<tr><th>Part</th><th>Subject</th><th>Marks</th><th>Priority</th></tr>
+<tr><td>A</td><td>Reasoning &amp; DI</td><td>25</td><td>High — scoring-friendly, do first</td></tr>
+<tr><td>A</td><td>Quant Aptitude</td><td>25</td><td>High — practice speed daily</td></tr>
+<tr><td>A</td><td>Constitution of India</td><td>15</td><td>Medium — pure recall</td></tr>
+<tr><td>A</td><td>Current Affairs/GK</td><td>15</td><td>Medium — needs ongoing updates</td></tr>
+<tr><td>B</td><td>Electronics + Digital + Networks/Measurement</td><td>~60</td><td>Highest — core technical weight</td></tr>
+<tr><td>B</td><td>Communication Engg + Applications</td><td>~40</td><td>Highest — job-relevant, heavy weight</td></tr>
+<tr><td>B</td><td>Microprocessors, Networks, Security, Web, Android, Trends</td><td>~60</td><td>High — broad but shallow, definitions win marks</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Final week checklist</summary>
+<div class="body">
+<ul>
+<li>Re-drill all formulas above until they're automatic — don't derive under time pressure, recall.</li>
+<li>Do 2–3 full-length 200-question mock tests strictly timed to 3 hours to build stamina and pacing instinct.</li>
+<li>Skim full forms daily for 10 minutes — these are pure recall points, easiest marks in the paper.</li>
+<li>For Part B "definition" style MCQs, focus on <b>the "must know" tagged terms above first</b> — they cover the highest-probability exam concepts.</li>
+<li>Revise Constitution of India (fundamental rights, DPSP, schedules) and recent 6-month current affairs closer to the date.</li>
+<li>On exam day: attempt your strongest subject first to build confidence and banked time for tougher sections.</li>
+</ul>
+</div>
+</details>
+
+</main>
+
+<footer>Built for your GSSSB PSI (Wireless) / Technical Operator Class-3 prep — good luck, Himanshu. All the best! 🚓📡</footer>
+
+</body>
+</html>

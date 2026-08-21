@@ -4,8 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PSI (Wireless) / Tech Operator Class-3 — Study Guide</title>
+<script>
+  // Apply saved theme before first paint to avoid a flash. Default is light.
+  try{
+    if(localStorage.getItem('theme')==='dark'){
+      document.documentElement.setAttribute('data-theme','dark');
+    }
+  }catch(e){/* storage unavailable (private mode etc.) — stay on light */}
+</script>
 <style>
+  /* Light theme (default) */
   :root{
+    --bg:#f4f6fb;
+    --panel:#ffffff;
+    --panel2:#eef2f9;
+    --line:#d5dded;
+    --text:#1d2740;
+    --muted:#5c6b8a;
+    --accent:#0d9268;
+    --accent2:#b26a08;
+    --code:#075985;
+    --codebg:#e9eef7;
+    --danger:#d64545;
+    --header1:#e7edf9;
+    --header2:#d9e4f6;
+    --accent-soft:rgba(13,146,104,.10);
+    --accent2-soft:rgba(178,106,8,.10);
+    --danger-soft:rgba(214,69,69,.08);
+  }
+  /* Dark theme */
+  :root[data-theme="dark"]{
     --bg:#0b1220;
     --panel:#101a2c;
     --panel2:#0d1626;
@@ -15,7 +43,13 @@
     --accent:#3ddc97;
     --accent2:#ffb347;
     --code:#7fd1ff;
+    --codebg:#0a1120;
     --danger:#ff6b6b;
+    --header1:#0d1a2f;
+    --header2:#122544;
+    --accent-soft:rgba(61,220,151,.15);
+    --accent2-soft:rgba(255,179,71,.15);
+    --danger-soft:rgba(255,107,107,.08);
   }
   *{box-sizing:border-box;}
   body{
@@ -24,7 +58,8 @@
     line-height:1.5;
   }
   header{
-    background:linear-gradient(135deg,#0d1a2f,#122544);
+    position:relative;
+    background:linear-gradient(135deg,var(--header1),var(--header2));
     border-bottom:1px solid var(--line);
     padding:28px 18px 22px;
     text-align:center;
@@ -75,7 +110,7 @@
   table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.85rem;}
   th,td{padding:6px 8px; border:1px solid var(--line); text-align:left; vertical-align:top;}
   th{background:var(--panel2); color:var(--accent2);}
-  code{background:#0a1120; color:var(--code); padding:1px 5px; border-radius:4px; font-size:.85em;}
+  code{background:var(--codebg); color:var(--code); padding:1px 5px; border-radius:4px; font-size:.85em;}
 
   .term{
     margin:12px 0; padding:10px 12px; background:var(--panel2);
@@ -85,7 +120,7 @@
   .term .use{color:var(--muted); font-size:.85rem; display:block; margin-top:4px;}
 
   .formula{
-    font-family:"Courier New",monospace; background:#0a1120;
+    font-family:"Courier New",monospace; background:var(--codebg);
     color:var(--code); padding:6px 10px; border-radius:6px;
     display:inline-block; margin:4px 0;
   }
@@ -97,24 +132,34 @@
     display:inline-block; font-size:.68rem; padding:1px 7px;
     border-radius:10px; margin-left:6px; vertical-align:middle;
   }
-  .must{background:rgba(61,220,151,.15); color:var(--accent); border:1px solid var(--accent);}
-  .good{background:rgba(255,179,71,.15); color:var(--accent2); border:1px solid var(--accent2);}
+  .must{background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent);}
+  .good{background:var(--accent2-soft); color:var(--accent2); border:1px solid var(--accent2);}
 
   .tip{
-    background:rgba(61,220,151,.08); border:1px solid var(--accent);
+    background:var(--accent-soft); border:1px solid var(--accent);
     border-radius:8px; padding:10px 12px; margin:10px 0; font-size:.88rem;
   }
   .warn{
-    background:rgba(255,107,107,.08); border:1px solid var(--danger);
+    background:var(--danger-soft); border:1px solid var(--danger);
     border-radius:8px; padding:10px 12px; margin:10px 0; font-size:.88rem;
   }
   footer{text-align:center; color:var(--muted); font-size:.78rem; padding:20px;}
+
+  #themeToggle{
+    position:absolute; top:14px; right:14px;
+    background:var(--panel); color:var(--text);
+    border:1px solid var(--line); border-radius:20px;
+    padding:5px 12px; font-size:.8rem; cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+  }
+  #themeToggle:hover{border-color:var(--accent); color:var(--accent);}
   .toc-num{color:var(--muted); font-family:"Courier New",monospace; margin-right:6px;}
 </style>
 </head>
 <body>
 
 <header>
+  <button id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
   <span class="tag">GSSSB · PSI WIRELESS / TECH OPERATOR CLASS-3</span>
   <h1>One-Stop Study Guide</h1>
   <p>Formulas · Full Forms · Definitions · Coding Basics · Quick Review — mapped to your official syllabus (Part A &amp; Part B)</p>
@@ -126,6 +171,7 @@
   <a href="#defs">3. Definitions</a>
   <a href="#coding">4. Coding Principles</a>
   <a href="#review">5. Quick Review</a>
+  <a href="#quicknotes">6. ⚡ 2-Hr Quick Notes</a>
 </nav>
 
 <main>
@@ -542,8 +588,8 @@
 <details>
 <summary>Smart guessing strategy</summary>
 <div class="body">
-<div class="tip">Expected value of a random guess among 4 real options + "E": guessing gives you a 20% chance of +1 and 80% chance of −0.25 → expected value ≈ 0. So <b>wild random guessing across all 4 options is roughly break-even</b> — not worth the risk under time pressure.</div>
-<div class="warn">If you can eliminate even <b>one</b> wrong option, the odds tip in your favor — guess. If you have zero idea, select "E" (Not Attempted) rather than guessing blind.</div>
+<div class="tip">Expected value of a blind guess among the 4 real options: 25% chance of +1 and 75% chance of −0.25 → <b>+0.0625 marks per question</b>. Selecting "E" gives exactly 0. So mathematically, even a completely blind guess is slightly better than "E" on average.</div>
+<div class="warn">If you can eliminate even <b>one</b> wrong option, definitely guess — the odds are clearly in your favor. Use "E" only if you want to play it safe on a handful of total-unknowns (it protects against a bad-luck streak), and <b>never leave a question blank</b> — a blank costs −0.25, same as a wrong answer.</div>
 </div>
 </details>
 
@@ -556,9 +602,9 @@
 <tr><td>A</td><td>Quant Aptitude</td><td>25</td><td>High — practice speed daily</td></tr>
 <tr><td>A</td><td>Constitution of India</td><td>15</td><td>Medium — pure recall</td></tr>
 <tr><td>A</td><td>Current Affairs/GK</td><td>15</td><td>Medium — needs ongoing updates</td></tr>
-<tr><td>B</td><td>Electronics + Digital + Networks/Measurement</td><td>~60</td><td>Highest — core technical weight</td></tr>
-<tr><td>B</td><td>Communication Engg + Applications</td><td>~40</td><td>Highest — job-relevant, heavy weight</td></tr>
-<tr><td>B</td><td>Microprocessors, Networks, Security, Web, Android, Trends</td><td>~60</td><td>High — broad but shallow, definitions win marks</td></tr>
+<tr><td>B</td><td>Electronics + Digital + Networks/Measurement</td><td>~45</td><td>Highest — core technical weight</td></tr>
+<tr><td>B</td><td>Communication Engg + Applications</td><td>~35</td><td>Highest — job-relevant, heavy weight</td></tr>
+<tr><td>B</td><td>Microprocessors, Networks, Security, Web, Android, Trends</td><td>~40</td><td>High — broad but shallow, definitions win marks</td></tr>
 </table>
 </div>
 </details>
@@ -577,9 +623,142 @@
 </div>
 </details>
 
+<!-- ============ SECTION 6: 2-HOUR QUICK NOTES ============ -->
+<h2 class="section-title" id="quicknotes">6. ⚡ 2-Hour Quick Notes <small>One sitting, all the highest-yield facts. Follow the clock — don't linger.</small></h2>
+
+<div class="tip">⏱️ How to use: set a timer per block and move on when it rings. This is <b>recall practice</b>, not first-time learning — if something feels new, mark it and come back via the detailed sections above.</div>
+
+<details open>
+<summary>⏱ 0:00–0:20 — Formula sprint (say each aloud, cover, recall)</summary>
+<div class="body">
+<table>
+<tr><th>Formula</th><th>Remember</th></tr>
+<tr><td><code>P = VI = I²R = V²/R</code></td><td>Power, three forms</td></tr>
+<tr><td><code>β = α/(1−α)</code>, <code>IE = IB + IC</code></td><td>Transistor relations</td></tr>
+<tr><td><code>f₀ = 1/(2π√LC)</code>, <code>Q = f₀/BW</code></td><td>Resonance + quality factor</td></tr>
+<tr><td><code>AM: BW = 2fm</code>, <code>Pt = Pc(1 + m²/2)</code></td><td>m = Em/Ec, sidebands at fc ± fm</td></tr>
+<tr><td><code>FM: BW = 2(Δf + fm)</code>, <code>mf = Δf/fm</code></td><td>Carson's rule</td></tr>
+<tr><td><code>fs ≥ 2fm</code></td><td>Nyquist sampling rate</td></tr>
+<tr><td><code>C = B log₂(1 + S/N)</code></td><td>Shannon capacity</td></tr>
+<tr><td><code>λ = c/f</code>, <code>RADAR: R = ct/2</code></td><td>t = round-trip time (÷2 trap!)</td></tr>
+<tr><td><code>NA = √(n1² − n2²)</code></td><td>Fibre numerical aperture</td></tr>
+<tr><td><code>N = i² + ij + j²</code></td><td>Cellular cluster size</td></tr>
+<tr><td><code>Hosts = 2ⁿ − 2</code>, <code>Locations = 2ⁿ</code></td><td>Subnetting / memory addressing</td></tr>
+<tr><td><code>MOD-N → ⌈log₂N⌉ flip-flops</code></td><td>Counter design</td></tr>
+<tr><td><code>dB = 20log(V ratio) = 10log(P ratio)</code></td><td>20 for voltage, 10 for power</td></tr>
+<tr><td><code>SI = PRT/100</code>, <code>A = P(1+R/100)ᵀ</code></td><td>Interest (Part A)</td></tr>
+<tr><td><code>Avg speed = 2xy/(x+y)</code></td><td>Equal distances only</td></tr>
+</table>
+</div>
+</details>
+
+<details open>
+<summary>⏱ 0:20–0:35 — Full-forms rapid fire (pure free marks)</summary>
+<div class="body">
+<ul>
+<li><code>VLSI</code> Very Large Scale Integration · <code>FPGA</code> Field Programmable Gate Array · <code>CMOS</code> Complementary Metal Oxide Semiconductor</li>
+<li><code>VHDL</code> VHSIC Hardware Description Language · <code>PLA</code> Programmable Logic Array · <code>ADC/DAC</code> Analog↔Digital Converter</li>
+<li><code>RADAR</code> RAdio Detection And Ranging · <code>SSB</code> Single Side Band · <code>GSM</code> Global System for Mobile · <code>CDMA</code> Code Division Multiple Access</li>
+<li><code>LTE</code> Long Term Evolution · <code>PAL</code> Phase Alternating Line · <code>NTSC</code> National Television System Committee</li>
+<li><code>OSI</code> Open Systems Interconnection · <code>DNS</code> Domain Name System · <code>DHCP</code> Dynamic Host Configuration Protocol · <code>FTP</code> File Transfer Protocol</li>
+<li><code>MAC</code> Media Access Control · <code>AES/DES</code> Advanced/Data Encryption Standard · <code>RSA</code> Rivest–Shamir–Adleman</li>
+<li><code>APK</code> Android Package · <code>SDK</code> Software Development Kit · <code>IDE</code> Integrated Development Environment</li>
+<li><code>POLNET</code> Police Telecommunication Network · <code>CCTV</code> Closed Circuit Television · <code>IoT</code> Internet of Things</li>
+</ul>
+</div>
+</details>
+
+<details open>
+<summary>⏱ 0:35–1:00 — Electronics + Digital one-liners</summary>
+<div class="body">
+<ul>
+<li>Diode = one-way valve; <b>Zener</b> works in reverse breakdown → voltage regulation.</li>
+<li>Rectifier efficiency: half-wave <b>40.6%</b>, full-wave <b>81.2%</b>. Ripple factor: HW <b>1.21</b>, FW <b>0.48</b>.</li>
+<li>BJT configs: <b>CE</b> = most used (high gain), <b>CC</b> (emitter follower) = buffer, high input impedance, gain ≈ 1.</li>
+<li>Negative feedback → stability, more bandwidth, less distortion. Positive feedback → <b>oscillators</b>.</li>
+<li><b>Barkhausen criterion</b>: loop gain |Aβ| = 1, phase shift 0°/360° → sustained oscillation.</li>
+<li>Universal gates: <b>NAND & NOR only</b>. XOR = 1 when inputs differ.</li>
+<li>JK flip-flop: J=K=1 → toggle; race-around problem → solved by <b>master–slave</b>.</li>
+<li>Gray code: successive numbers differ in <b>one bit</b>. BCD: 4 bits per decimal digit.</li>
+<li>CMOS wins because of <b>low power</b>; uses both NMOS + PMOS.</li>
+<li>n address lines → 2ⁿ memory locations. 10 lines = 1K, 16 lines = 64K.</li>
+<li>Oscilloscope → waveform vs time. Multimeter → V, I, R. Transducer examples: thermocouple (heat→voltage), LDR (light→resistance), microphone (sound→electrical).</li>
+<li>Maximum power transfer: load resistance = source resistance (efficiency then = 50%).</li>
+</ul>
+</div>
+</details>
+
+<details open>
+<summary>⏱ 1:00–1:30 — Communication + Networks one-liners</summary>
+<div class="body">
+<ul>
+<li>AM: amplitude varies, <b>m &gt; 1 → distortion</b> (overmodulation). SSB saves power <i>and</i> bandwidth — used in police/ham/military radio.</li>
+<li>FM: constant amplitude → noise-immune. India FM band <b>88–108 MHz</b>.</li>
+<li>Superheterodyne receiver IF: <b>455 kHz (AM)</b>, <b>10.7 MHz (FM)</b>.</li>
+<li>Microwave = 300 MHz–300 GHz, <b>line-of-sight</b>. Waveguides behave like a <b>high-pass filter</b>.</li>
+<li>Optical fibre works on <b>total internal reflection</b>; single-mode → longer distance than multimode.</li>
+<li>Geostationary satellite: ~<b>36,000 km</b>, period 24 h, appears fixed.</li>
+<li>GSM = 2G + TDMA. CDMA = shared frequency, unique codes. LTE = 4G.</li>
+<li>OSI top→bottom: Application, Presentation, Session, Transport, Network, Data Link, Physical (<i>All People Seem To Need Data Processing</i>).</li>
+<li>TCP = reliable, connection-oriented; UDP = fast, connectionless. Ports: HTTP <b>80</b>, HTTPS <b>443</b>, FTP <b>21</b>, DNS <b>53</b>.</li>
+<li>IPv4 classes by first octet: A 0–126, B 128–191, C 192–223 (127 = loopback).</li>
+<li>Hub = L1 broadcast · Switch = L2 MAC-based · Router = L3 IP-based.</li>
+<li>AES = symmetric (one key) · RSA = asymmetric (key pair) · HTTPS uses both.</li>
+</ul>
+</div>
+</details>
+
+<details open>
+<summary>⏱ 1:30–1:50 — Micro / Android / Web / Trends</summary>
+<div class="body">
+<ul>
+<li><b>8085</b>: 8-bit, 16-bit address bus → 64KB, registers A,B,C,D,E,H,L, five flags (S, Z, AC, P, CY).</li>
+<li><b>8051</b>: microcontroller = CPU+RAM+ROM+I/O on one chip; 4KB ROM, 128B RAM, 4 ports, 2 timers.</li>
+<li>Microprocessor needs external chips; microcontroller is self-contained — classic difference question.</li>
+<li>Android lifecycle: <b>onCreate → onStart → onResume → onPause → onStop → onDestroy</b>.</li>
+<li>Intent = message between components · Toast = brief non-blocking popup · Adapter = data→ListView bridge · SQLite = built-in local DB.</li>
+<li>Android stack: Linux kernel → Libraries/Runtime → Application Framework → Apps.</li>
+<li>ASP.NET: code-behind separates logic from UI · Postback = page submits to itself · ViewState preserves values (HTTP is stateless).</li>
+<li>POLNET = satellite-based all-India police network. Disaster comms = satellite phones + HAM radio redundancy.</li>
+</ul>
+</div>
+</details>
+
+<details open>
+<summary>⏱ 1:50–2:00 — Exam rules (lock these in)</summary>
+<div class="body">
+<ul>
+<li>200 Qs · 200 marks · 3 hours · <b>Part A = 80, Part B = 120</b> · must score <b>40% in each part separately</b>.</li>
+<li>+1 correct · −0.25 wrong · "E" (Not Attempted) = 0 · <b>blank = −0.25</b> → never leave anything blank.</li>
+<li>Eliminated one option? <b>Guess.</b> Totally clueless? "E" is the safe zero.</li>
+<li>~54 seconds per question — don't fight any single question for more than 90 seconds; mark and move.</li>
+</ul>
+</div>
+</details>
+
 </main>
 
 <footer>Built for your GSSSB PSI (Wireless) / Technical Operator Class-3 prep — good luck, Himanshu. All the best! 🚓📡</footer>
+
+<script>
+  (function(){
+    var btn=document.getElementById('themeToggle');
+    var root=document.documentElement;
+    function render(){
+      var dark=root.getAttribute('data-theme')==='dark';
+      btn.textContent=dark?'☀️ Light':'🌙 Dark';
+      btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+    }
+    btn.addEventListener('click',function(){
+      var dark=root.getAttribute('data-theme')==='dark';
+      if(dark){root.removeAttribute('data-theme');}
+      else{root.setAttribute('data-theme','dark');}
+      try{localStorage.setItem('theme',dark?'light':'dark');}catch(e){}
+      render();
+    });
+    render();
+  })();
+</script>
 
 </body>
 </html>
